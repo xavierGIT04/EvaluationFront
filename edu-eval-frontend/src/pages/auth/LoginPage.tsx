@@ -1,20 +1,20 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import { useLogin } from '@/hooks/useAuth'
 
 export default function LoginPage() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const navigate = useNavigate()
   const { mutate: doLogin, isPending } = useLogin()
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
-    if (!email || !password) { toast.error('Remplissez tous les champs'); return }
-    doLogin({ email, password }, {
-      onSuccess: () => navigate('/login/otp', { state: { email } }),
-    })
+    if (!email.trim() || !password.trim()) {
+      toast.error('Remplissez tous les champs')
+      return
+    }
+    // useLogin gère la navigation vers la bonne route selon le rôle
+    doLogin({ email: email.trim(), password })
   }
 
   return (
@@ -28,12 +28,14 @@ export default function LoginPage() {
           Plateforme intelligente d'évaluation et d'analyse multicritère des enseignants.
         </p>
         {[
-          { icon: '🎯', title: 'Évaluations anonymes', sub: 'Chiffrement AES-256 · RGPD' },
-          { icon: '🤖', title: 'IA & Clustering', sub: 'Détection biais · Recommandations' },
+          { icon: '🎯', title: 'Évaluations anonymes',   sub: 'Chiffrement AES-256 · RGPD' },
+          { icon: '🤖', title: 'IA & Clustering',        sub: 'Détection biais · Recommandations' },
           { icon: '📊', title: 'Dashboards interactifs', sub: 'Heatmaps · Radars · Tendances' },
         ].map(f => (
           <div key={f.title} className="flex items-start gap-3.5 mb-6">
-            <div className="w-9 h-9 rounded-lg bg-gold/15 flex items-center justify-center text-base flex-shrink-0">{f.icon}</div>
+            <div className="w-9 h-9 rounded-lg bg-gold/15 flex items-center justify-center text-base flex-shrink-0">
+              {f.icon}
+            </div>
             <div>
               <div className="text-[13.5px] font-semibold text-white">{f.title}</div>
               <div className="text-[12px] text-slate-2">{f.sub}</div>
@@ -67,8 +69,10 @@ export default function LoginPage() {
                 value={email}
                 onChange={e => setEmail(e.target.value)}
                 autoComplete="email"
+                disabled={isPending}
               />
             </div>
+
             <div>
               <label className="block text-[11px] font-semibold text-slate-custom tracking-wider uppercase mb-1.5">
                 Mot de passe
@@ -80,11 +84,15 @@ export default function LoginPage() {
                 value={password}
                 onChange={e => setPassword(e.target.value)}
                 autoComplete="current-password"
+                disabled={isPending}
               />
               <div className="text-right mt-1.5">
-                <span className="text-[12px] text-gold font-medium cursor-pointer hover:text-gold-2">Mot de passe oublié ?</span>
+                <span className="text-[12px] text-gold font-medium cursor-pointer hover:text-gold-2">
+                  Mot de passe oublié ?
+                </span>
               </div>
             </div>
+
             <button
               type="submit"
               disabled={isPending}
@@ -100,12 +108,6 @@ export default function LoginPage() {
             <div className="flex-1 h-px bg-cream-2" />
           </div>
 
-          <p className="text-center mt-5 text-[12px] text-slate-custom">
-            Étudiant ?{' '}
-            <span className="text-gold font-medium cursor-pointer hover:text-gold-2">
-              Utilisez votre lien d'évaluation →
-            </span>
-          </p>
         </div>
       </div>
     </div>

@@ -1,22 +1,27 @@
 import { Outlet, useNavigate, useLocation } from 'react-router-dom'
 import { useAuthStore } from '@/store/authStore'
 import { useLogout } from '@/hooks/useAuth'
-import { initials } from '@/lib/utils'
+import { userInitials, userDisplayName } from '@/lib/utils'
 
 const NAV_ITEMS = [
-  { label: 'Dashboard', icon: '📊', path: '/admin/dashboard', roles: ['ADMIN', 'DIRECTOR'] },
-  { label: 'Enseignants', icon: '👩‍🏫', path: '/admin/teachers', roles: ['ADMIN'] },
-  { label: 'Campagnes', icon: '📢', path: '/admin/campaigns', roles: ['ADMIN'] },
-  { label: 'Analytics', icon: '📈', path: '/admin/analytics', roles: ['ADMIN', 'DIRECTOR'] },
-  { label: 'IA & Clusters', icon: '🤖', path: '/admin/clusters', roles: ['ADMIN', 'DIRECTOR'] },
-  { label: 'Biais détectés', icon: '⚖️', path: '/admin/biases', roles: ['ADMIN'] },
-  { label: 'Exports', icon: '📄', path: '/admin/reports', roles: ['ADMIN'] },
-  { label: 'Notifications', icon: '🔔', path: '/admin/notifications', roles: ['ADMIN'] },
-  { label: 'Audit', icon: '🛡️', path: '/admin/audit', roles: ['ADMIN'] },
-  { label: 'RGPD', icon: '🔏', path: '/admin/gdpr', roles: ['ADMIN'] },
-  { label: 'Système', icon: '💚', path: '/admin/health', roles: ['ADMIN'] },
-  { label: 'Vue Directeur', icon: '🏛️', path: '/director/dashboard', roles: ['DIRECTOR'] },
-]
+  { label: 'Dashboard',     icon: '📊', path: '/admin/dashboard',      roles: ['ADMIN', 'DIRECTOR'] },
+  { label: 'Enseignants',   icon: '👩‍🏫', path: '/admin/teachers',       roles: ['ADMIN'] },
+  { label: 'Étudiants',     icon: '🎓', path: '/admin/students',        roles: ['ADMIN'] },
+  { label: 'Cours',         icon: '📖', path: '/admin/courses',         roles: ['ADMIN'] },
+  { label: 'Campagnes',     icon: '📢', path: '/admin/campaigns',       roles: ['ADMIN'] },
+  { label: 'Critères',      icon: '📋', path: '/admin/criteria',        roles: ['ADMIN'] },
+  { label: 'Utilisateurs',  icon: '👥', path: '/admin/users',           roles: ['ADMIN'] },
+  { label: 'Analytics',     icon: '📈', path: '/admin/analytics',       roles: ['ADMIN', 'DIRECTOR'] },
+  { label: 'IA & Clusters', icon: '🤖', path: '/admin/clusters',        roles: ['ADMIN', 'DIRECTOR'] },
+  { label: 'Biais détectés',icon: '⚖️', path: '/admin/biases',          roles: ['ADMIN'] },
+  { label: 'Exports',       icon: '📄', path: '/admin/reports',         roles: ['ADMIN'] },
+  { label: 'Notifications', icon: '🔔', path: '/admin/notifications',   roles: ['ADMIN'] },
+  { label: 'Audit',         icon: '🛡️', path: '/admin/audit',           roles: ['ADMIN'] },
+  { label: 'RGPD',          icon: '🔏', path: '/admin/gdpr',            roles: ['ADMIN'] },
+  { label: 'Sync Logs',     icon: '🔄', path: '/admin/sync-logs',       roles: ['ADMIN'] },
+  { label: 'Système',       icon: '💚', path: '/admin/health',          roles: ['ADMIN'] },
+  { label: 'Vue Directeur', icon: '🏛️', path: '/director/dashboard',    roles: ['DIRECTOR'] },
+] as const
 
 export default function AdminLayout() {
   const { user } = useAuthStore()
@@ -25,7 +30,7 @@ export default function AdminLayout() {
   const handleLogout = useLogout()
 
   const visibleItems = NAV_ITEMS.filter(
-    item => !user?.role || item.roles.includes(user.role)
+    item => !user?.role || (item.roles as readonly string[]).includes(user.role)
   )
 
   return (
@@ -68,11 +73,11 @@ export default function AdminLayout() {
           {user && (
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-full bg-gradient-to-br from-gold to-gold-2 flex items-center justify-center text-[11px] font-bold text-navy flex-shrink-0">
-                {initials(user.firstName, user.lastName)}
+                {userInitials(user)}
               </div>
               <div className="flex-1 overflow-hidden">
                 <div className="text-[12.5px] font-semibold text-white truncate">
-                  {user.lastName} {user.firstName}
+                  {userDisplayName(user)}
                 </div>
                 <div className="text-[11px] text-slate-2">{user.role}</div>
               </div>

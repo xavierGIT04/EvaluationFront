@@ -1,10 +1,11 @@
 import { Outlet, useNavigate, useLocation } from 'react-router-dom'
 import { useAuthStore } from '@/store/authStore'
 import { useLogout } from '@/hooks/useAuth'
-import { initials } from '@/lib/utils'
+import { userInitials, userDisplayName } from '@/lib/utils'
 
 const NAV_ITEMS = [
-  { label: 'Mon profil', icon: '👤', path: '/teacher/profile' },
+  { label: 'Mon profil',    icon: '👤', path: '/teacher/profile' },
+  { label: 'Mes évaluations', icon: '📋', path: '/teacher/evaluations' },
   { label: 'Mes présences', icon: '🕐', path: '/teacher/attendance' },
 ]
 
@@ -21,7 +22,11 @@ export default function TeacherLayout() {
           <div className="font-display text-[22px] font-bold text-gold-2">EvalPro</div>
           <div className="text-[11px] text-slate-2 mt-0.5">Espace Enseignant</div>
         </div>
+
         <nav className="flex-1 py-4">
+          <div className="text-[10px] font-semibold text-slate-custom tracking-widest uppercase px-6 py-3">
+            Navigation
+          </div>
           {NAV_ITEMS.map(item => {
             const active = location.pathname.startsWith(item.path)
             return (
@@ -41,21 +46,31 @@ export default function TeacherLayout() {
             )
           })}
         </nav>
+
         <div className="px-6 py-4 border-t border-white/8">
           {user && (
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-full bg-gradient-to-br from-gold to-gold-2 flex items-center justify-center text-[11px] font-bold text-navy flex-shrink-0">
-                {initials(user.firstName, user.lastName)}
+                {userInitials(user)}
               </div>
               <div className="flex-1 overflow-hidden">
-                <div className="text-[12.5px] font-semibold text-white truncate">{user.lastName}</div>
-                <div className="text-[11px] text-slate-2">{user.department}</div>
+                <div className="text-[12.5px] font-semibold text-white truncate">
+                  {userDisplayName(user)}
+                </div>
+                <div className="text-[11px] text-slate-2">{user.role}</div>
               </div>
-              <button onClick={handleLogout} title="Déconnexion" className="text-slate-2 hover:text-white text-sm">🚪</button>
+              <button
+                onClick={handleLogout}
+                title="Déconnexion"
+                className="text-slate-2 hover:text-white text-sm"
+              >
+                🚪
+              </button>
             </div>
           )}
         </div>
       </aside>
+
       <main className="ml-[220px] flex-1 p-8 animate-fade-in">
         <Outlet />
       </main>
