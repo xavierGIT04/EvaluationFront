@@ -232,13 +232,13 @@ export interface EvaluationSubmission {
  * Correspond à EvaluationSubmissionCreateSerializer
  */
 export interface SubmitEvaluationPayload {
-    campaign_id: string       // UUID
-    course_id: string         // UUID
-    responses: {
-        criteria_id: string     // UUID du critère actif
-        score: number           // 1-5
-        comment?: string
-    }[]
+  campaign_id: string       // UUID
+  course_id: string         // UUID
+  responses: {
+    criteria: string        // <--- CHANGÉ : criteria au lieu de criteria_id
+    score: number           // 1-5
+    comment?: string
+  }[]
 }
 
 /**

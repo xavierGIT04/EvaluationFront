@@ -3,25 +3,42 @@ import { useAuthStore } from '@/store/authStore'
 import { useLogout } from '@/hooks/useAuth'
 import { userInitials, userDisplayName } from '@/lib/utils'
 
-const NAV_ITEMS = [
-  { label: 'Dashboard',     icon: '📊', path: '/admin/dashboard',      roles: ['ADMIN', 'DIRECTOR'] },
-  { label: 'Enseignants',   icon: '👩‍🏫', path: '/admin/teachers',       roles: ['ADMIN'] },
-  { label: 'Étudiants',     icon: '🎓', path: '/admin/students',        roles: ['ADMIN'] },
-  { label: 'Cours',         icon: '📖', path: '/admin/courses',         roles: ['ADMIN'] },
-  { label: 'Campagnes',     icon: '📢', path: '/admin/campaigns',       roles: ['ADMIN'] },
-  { label: 'Critères',      icon: '📋', path: '/admin/criteria',        roles: ['ADMIN'] },
-  { label: 'Utilisateurs',  icon: '👥', path: '/admin/users',           roles: ['ADMIN'] },
-  { label: 'Analytics',     icon: '📈', path: '/admin/analytics',       roles: ['ADMIN', 'DIRECTOR'] },
-  { label: 'IA & Clusters', icon: '🤖', path: '/admin/clusters',        roles: ['ADMIN', 'DIRECTOR'] },
-  { label: 'Biais détectés',icon: '⚖️', path: '/admin/biases',          roles: ['ADMIN'] },
-  { label: 'Exports',       icon: '📄', path: '/admin/reports',         roles: ['ADMIN'] },
-  { label: 'Notifications', icon: '🔔', path: '/admin/notifications',   roles: ['ADMIN'] },
-  { label: 'Audit',         icon: '🛡️', path: '/admin/audit',           roles: ['ADMIN'] },
-  { label: 'RGPD',          icon: '🔏', path: '/admin/gdpr',            roles: ['ADMIN'] },
-  { label: 'Sync Logs',     icon: '🔄', path: '/admin/sync-logs',       roles: ['ADMIN'] },
-  { label: 'Système',       icon: '💚', path: '/admin/health',          roles: ['ADMIN'] },
-  { label: 'Vue Directeur', icon: '🏛️', path: '/director/dashboard',    roles: ['DIRECTOR'] },
+
+import {
+    LayoutDashboard,
+    Users,
+    Building2,
+    CalendarRange,
+    GraduationCap,
+    BookOpen,
+    UserPlus,
+    Megaphone,
+    ListChecks,
+    UserCog,
+    BarChart3,
+    BrainCircuit,
+    Fingerprint,
+    ShieldCheck
+} from 'lucide-react';
+
+export const NAV_ITEMS = [
+    { label: 'Dashboard',     icon: LayoutDashboard, path: '/admin/dashboard',      roles: ['ADMIN', 'DIRECTOR'] },
+    { label: 'Enseignants',   icon: Users,           path: '/admin/teachers',       roles: ['ADMIN'] },
+    { label: 'Départements',  icon: Building2,       path: '/admin/departments',    roles: ['ADMIN'] },
+    { label: 'Semestres',     icon: CalendarRange,   path: '/admin/semestres',      roles: ['ADMIN'] },
+    { label: 'Étudiants',     icon: GraduationCap,   path: '/admin/students',       roles: ['ADMIN'] },
+    { label: 'Cours',         icon: BookOpen,        path: '/admin/courses',        roles: ['ADMIN'] },
+    { label: 'Enrollment',    icon: UserPlus,        path: '/admin/enrollement',    roles: ['ADMIN'] },
+    { label: 'Campagnes',     icon: Megaphone,       path: '/admin/campaigns',      roles: ['ADMIN'] },
+    { label: 'Critères',      icon: ListChecks,      path: '/admin/criteria',       roles: ['ADMIN'] },
+    { label: 'Utilisateurs',  icon: UserCog,         path: '/admin/users',          roles: ['ADMIN'] },
+    { label: 'Analytics',     icon: BarChart3,       path: '/admin/analytics',      roles: ['ADMIN', 'DIRECTOR'] },
+    { label: 'IA & Clusters', icon: BrainCircuit,    path: '/admin/clusters',       roles: ['ADMIN', 'DIRECTOR'] },
+    { label: 'Biais détectés',icon: Fingerprint,     path: '/admin/biases',         roles: ['ADMIN'] },
+    { label: 'Vue Directeur', icon: ShieldCheck,     path: '/director/dashboard',   roles: ['DIRECTOR'] },
 ] as const
+
+
 
 export default function AdminLayout() {
   const { user } = useAuthStore()
@@ -61,7 +78,9 @@ export default function AdminLayout() {
                     : 'text-slate-2 border-l-transparent hover:text-white hover:bg-white/5',
                 ].join(' ')}
               >
-                <span className="text-[17px] w-5 text-center">{item.icon}</span>
+                <span className="w-5 flex justify-center">
+                    <item.icon size={18} strokeWidth={1.5} />
+                </span>
                 <span>{item.label}</span>
               </button>
             )

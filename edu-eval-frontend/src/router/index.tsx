@@ -6,6 +6,9 @@ import AdminLayout from '@/components/layout/AdminLayout'
 import TeacherLayout from '@/components/layout/TeacherLayout'
 import StudentLayout from '@/components/layout/StudentLayout'
 import PageLoader from '@/components/ui/PageLoader'
+import DepartmentList from '@/pages/admin/DepartmentList.tsx'
+import SemesterList from "@/pages/admin/SemesterList.tsx";
+import EnrollmentList from "@/pages/admin/EnrollmentList.tsx";
 
 // ── Pages lazy ───────────────────────────────────────────────────
 const LoginPage          = lazy(() => import('@/pages/auth/LoginPage'))
@@ -13,20 +16,20 @@ const LoginPage          = lazy(() => import('@/pages/auth/LoginPage'))
 // Admin
 const AdminDashboard     = lazy(() => import('@/pages/admin/AdminDashboard'))
 const TeacherList        = lazy(() => import('@/pages/admin/TeacherList'))
-const StudentList        = lazy(() => import('@/pages/admin/StudentList'))
-const CourseList         = lazy(() => import('@/pages/admin/CourseList'))
+const StudentList        = lazy(() => import('@/pages/admin/Studentlist'))
+const CourseList         = lazy(() => import('@/pages/admin/Courselist'))
 const CampaignList       = lazy(() => import('@/pages/admin/CampaignList'))
-const EvalCriteriaAdmin  = lazy(() => import('@/pages/admin/EvalCriteriaAdmin'))
-const UserManagement     = lazy(() => import('@/pages/admin/UserManagement'))
-const SyncLogsPage       = lazy(() => import('@/pages/admin/SyncLogsPage'))
+const EvalCriteriaAdmin  = lazy(() => import('@/pages/admin/EvalCriteriaadmin'))
+const UserManagement     = lazy(() => import('@/pages/admin/Usermanagement'))
+const SyncLogsPage       = lazy(() => import('@/pages/admin/Synclogspage'))
 
 // Teacher
 const TeacherProfile     = lazy(() => import('@/pages/teacher/TeacherProfile'))
-const TeacherSubmissions = lazy(() => import('@/pages/teacher/TeacherSubmissions'))
+const TeacherSubmissions = lazy(() => import('@/pages/teacher/Teachersubmissions'))
 
 // Student
 const StudentCourses     = lazy(() => import('@/pages/student/StudentCourses'))
-const EvalForm           = lazy(() => import('@/pages/student/EvalForm'))
+const EvalForm           = lazy(() => import('@/pages/student/Evalform'))
 const EvalSuccess        = lazy(() => import('@/pages/student/EvalSuccess'))
 
 // Director
@@ -58,8 +61,11 @@ export default function AppRouter() {
         <Route index element={<Navigate to="dashboard" replace />} />
         <Route path="dashboard"  element={<Lazy><AdminDashboard /></Lazy>} />
         <Route path="teachers"   element={<Lazy><TeacherList /></Lazy>} />
+        <Route path="departments"   element={<Lazy><DepartmentList /></Lazy>} />
+        <Route path="semestres"   element={<Lazy><SemesterList /></Lazy>} />
         <Route path="students"   element={<Lazy><StudentList /></Lazy>} />
         <Route path="courses"    element={<Lazy><CourseList /></Lazy>} />
+        <Route path="enrollement"    element={<Lazy><EnrollmentList /></Lazy>} />
         <Route path="campaigns"  element={<Lazy><CampaignList /></Lazy>} />
         <Route path="criteria"   element={<Lazy><EvalCriteriaAdmin /></Lazy>} />
         <Route path="users"      element={<Lazy><UserManagement /></Lazy>} />

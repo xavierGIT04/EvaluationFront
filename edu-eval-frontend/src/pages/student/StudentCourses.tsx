@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { toast } from 'sonner'
 import { getMyEvaluableCourses, getCriteria, submitEvaluation } from '@/services/evalService'
 import type { EvaluableCourse, EvaluationCriteria, SubmitEvaluationPayload } from '@/types'
+import { useNavigate } from 'react-router-dom'
 
 // ── Modal d'évaluation ────────────────────────────────────────
 interface EvalModalProps {
@@ -16,7 +17,6 @@ function EvalModal({ course, criteria, onClose, onSuccess }: EvalModalProps) {
     const [scores, setScores] = useState<Record<string, number>>({})
     const [comment, setComment] = useState('')
     const qc = useQueryClient()
-
     const { mutate: submit, isPending } = useMutation({
         mutationFn: (payload: SubmitEvaluationPayload) => submitEvaluation(payload),
         onSuccess: () => {
@@ -163,6 +163,7 @@ function EvalModal({ course, criteria, onClose, onSuccess }: EvalModalProps) {
 
 // ── Page principale ───────────────────────────────────────────
 export default function StudentCourses() {
+    const navigate = useNavigate()
     const [selectedCourse, setSelectedCourse] = useState<EvaluableCourse | null>(null)
 
     const { data: courses, isLoading: loadingCourses } = useQuery({
@@ -236,7 +237,7 @@ export default function StudentCourses() {
                                     <span className="badge-warn">En attente</span>
                                     <button
                                         className="btn-gold-style py-1.5 px-3 text-[12px]"
-                                        onClick={e => { e.stopPropagation(); setSelectedCourse(course) }}
+                                        onClick={() => navigate(`/student/eval/${course.campaign_id}/${course.course_id}`)}
                                     >
                                         Évaluer →
                                     </button>

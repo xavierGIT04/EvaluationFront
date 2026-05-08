@@ -53,21 +53,17 @@ export default function AdminDashboard() {
         <div className="bg-white rounded-card border border-cream-2 p-5 shadow-sm">
           <div className="font-display text-[15px] font-semibold text-navy mb-4">Heatmap — Scores par département</div>
           <div className="h-48 bg-cream rounded-lg flex items-center justify-center text-slate-3 text-sm">
-            → Composant HeatmapGrid.tsx
+            → Composant en developpement
           </div>
         </div>
         <div className="bg-white rounded-card border border-cream-2 p-5 shadow-sm">
           <div className="font-display text-[15px] font-semibold text-navy mb-4">Classement — Top enseignants</div>
           <div className="h-48 bg-cream rounded-lg flex items-center justify-center text-slate-3 text-sm">
-            → Composant RankingTable.tsx
+            → Composant en developpement
           </div>
         </div>
       </div>
 
-      <div className="bg-yellow-50 border border-yellow-200 rounded-input p-3 flex items-center gap-3 text-[13px] text-yellow-700">
-        ⚠️ <strong>5 enseignants</strong> ont des alertes de ponctualité ·{' '}
-        <strong>2 biais</strong> détectés par l'IA
-      </div>
     </div>
   )
 }
