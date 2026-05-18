@@ -144,10 +144,7 @@ export default function EvalForm() {
                   </span>
                                 )}
                             </div>
-                            <div className="flex justify-between text-[10px] text-slate-3 mt-1 px-0.5">
-                                <span>Très insuffisant</span>
-                                <span>Excellent</span>
-                            </div>
+
                         </div>
                     ))}
 

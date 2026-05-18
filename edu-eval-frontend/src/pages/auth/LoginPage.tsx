@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { toast } from 'sonner'
 import { useLogin } from '@/hooks/useAuth'
+import { LayoutDashboard, UserCheck } from 'lucide-react'
 
 export default function LoginPage() {
   const [email, setEmail] = useState('')
@@ -28,19 +29,20 @@ export default function LoginPage() {
           Plateforme intelligente d'évaluation et d'analyse multicritère des enseignants.
         </p>
         {[
-          { icon: '🎯', title: 'Évaluations anonymes',   sub: 'Chiffrement AES-256 · RGPD' },
-          { icon: '🤖', title: 'IA & Clustering',        sub: 'Détection biais · Recommandations' },
-          { icon: '📊', title: 'Dashboards interactifs', sub: 'Heatmaps · Radars · Tendances' },
+          { icon: UserCheck, title: 'Évaluations anonymes' },
+          { icon: LayoutDashboard, title: 'Dashboards interactifs'},
         ].map(f => (
-          <div key={f.title} className="flex items-start gap-3.5 mb-6">
-            <div className="w-9 h-9 rounded-lg bg-gold/15 flex items-center justify-center text-base flex-shrink-0">
-              {f.icon}
+          <div key={f.title} className="flex items-start gap-4 mb-6 group cursor-pointer">
+            <div className="w-10 h-10 rounded-xl bg-gold/10 text-gold flex items-center justify-center flex-shrink-0 border border-gold/20 shadow-[0_0_15px_rgba(218,165,32,0.05)] transition-all duration-300 group-hover:bg-gold/20 group-hover:scale-105">
+              <f.icon size={19} strokeWidth={1.75} className="transition-transform duration-300 group-hover:rotate-3" />
             </div>
-            <div>
-              <div className="text-[13.5px] font-semibold text-white">{f.title}</div>
-              <div className="text-[12px] text-slate-2">{f.sub}</div>
+            <div className="space-y-0.5 pt-0.5">
+              <div className="text-[14px] font-medium tracking-wide text-zinc-100 transition-colors group-hover:text-white">
+                {f.title}
+              </div>
             </div>
           </div>
+
         ))}
       </div>
 

@@ -7,7 +7,7 @@ export default function EvalSuccess() {
         <p className="text-slate-custom text-[13.5px] leading-relaxed mb-6">
           Merci pour votre retour. Votre évaluation anonyme contribue à l'amélioration de la qualité pédagogique.
         </p>
-        <p className="text-[11px] text-slate-3 font-mono">SHA-256 · RGPD · Anonymat garanti</p>
+        <p className="text-[11px] text-slate-3 font-mono">Anonymat garanti</p>
       </div>
     </div>
   )

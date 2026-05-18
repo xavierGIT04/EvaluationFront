@@ -5,21 +5,22 @@ import { userInitials, userDisplayName } from '@/lib/utils'
 
 
 import {
-    LayoutDashboard,
-    Users,
-    Building2,
-    CalendarRange,
-    GraduationCap,
-    BookOpen,
-    UserPlus,
-    Megaphone,
-    ListChecks,
-    UserCog,
-    BarChart3,
-    BrainCircuit,
-    Fingerprint,
-    ShieldCheck
-} from 'lucide-react';
+  LayoutDashboard,
+  Users,
+  Building2,
+  CalendarRange,
+  GraduationCap,
+  BookOpen,
+  UserPlus,
+  Megaphone,
+  ListChecks,
+  UserCog,
+  BarChart3,
+  BrainCircuit,
+  Fingerprint,
+  ShieldCheck,
+  LogOut,
+} from 'lucide-react'
 
 export const NAV_ITEMS = [
     { label: 'Dashboard',     icon: LayoutDashboard, path: '/admin/dashboard',      roles: ['ADMIN', 'DIRECTOR'] },
@@ -79,7 +80,7 @@ export default function AdminLayout() {
                 ].join(' ')}
               >
                 <span className="w-5 flex justify-center">
-                    <item.icon size={18} strokeWidth={1.5} />
+                    <item.icon size={18} strokeWidth={1.5} className="transition-transform duration-300 group-hover:rotate-3" />
                 </span>
                 <span>{item.label}</span>
               </button>
@@ -103,9 +104,9 @@ export default function AdminLayout() {
               <button
                 onClick={handleLogout}
                 title="Déconnexion"
-                className="text-slate-2 hover:text-white text-sm transition-colors"
+                className="p-2 text-zinc-400 hover:text-white rounded-lg hover:bg-white/5 transition-all duration-200 group"
               >
-                🚪
+                <LogOut size={18} strokeWidth={1.75} className="transition-transform group-hover:translate-x-0.5" />
               </button>
             </div>
           )}

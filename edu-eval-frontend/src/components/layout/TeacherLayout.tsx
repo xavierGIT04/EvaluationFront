@@ -2,11 +2,12 @@ import { Outlet, useNavigate, useLocation } from 'react-router-dom'
 import { useAuthStore } from '@/store/authStore'
 import { useLogout } from '@/hooks/useAuth'
 import { userInitials, userDisplayName } from '@/lib/utils'
+import { ClipboardList, Clock, LogOut, User } from 'lucide-react'
 
 const NAV_ITEMS = [
-  { label: 'Mon profil',    icon: '👤', path: '/teacher/profile' },
-  { label: 'Mes évaluations', icon: '📋', path: '/teacher/evaluations' },
-  { label: 'Mes présences', icon: '🕐', path: '/teacher/attendance' },
+  { label: 'Mon profil', icon: User, path: '/teacher/profile' },
+  { label: 'Mes évaluations', icon: ClipboardList, path: '/teacher/evaluations' },
+  { label: 'Mes présences', icon: Clock, path: '/teacher/attendance' },
 ]
 
 export default function TeacherLayout() {
@@ -40,7 +41,9 @@ export default function TeacherLayout() {
                     : 'text-slate-2 border-l-transparent hover:text-white hover:bg-white/5',
                 ].join(' ')}
               >
-                <span className="text-[17px] w-5 text-center">{item.icon}</span>
+                <span className="text-[17px] w-5 text-center">
+                  <item.icon size={18} strokeWidth={1.5} className="transition-transform duration-300 group-hover:rotate-3" />
+                </span>
                 <span>{item.label}</span>
               </button>
             )
@@ -64,7 +67,7 @@ export default function TeacherLayout() {
                 title="Déconnexion"
                 className="text-slate-2 hover:text-white text-sm"
               >
-                🚪
+                <LogOut size={18} strokeWidth={1.75} className="transition-transform group-hover:translate-x-0.5" />
               </button>
             </div>
           )}
