@@ -5,7 +5,7 @@ import type {
 } from '@/types'
 
 export async function getDashboardStats(): Promise<DashboardStats> {
-  const { data } = await apiClient.get<DashboardStats>('/analytics/dashboard/')
+  const { data } = await apiClient.get<DashboardStats>('/analytics/kpis/')
   return data
 }
 

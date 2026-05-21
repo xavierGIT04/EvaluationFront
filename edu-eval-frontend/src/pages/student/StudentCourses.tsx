@@ -4,7 +4,7 @@ import { toast } from 'sonner'
 import { getMyEvaluableCourses, getCriteria, submitEvaluation } from '@/services/evalService'
 import type { EvaluableCourse, EvaluationCriteria, SubmitEvaluationPayload } from '@/types'
 import { useNavigate } from 'react-router-dom'
-import { UserCheck } from 'lucide-react'
+import { Check, UserCheck } from 'lucide-react'
 
 // ── Modal d'évaluation ────────────────────────────────────────
 interface EvalModalProps {
@@ -46,7 +46,7 @@ function EvalModal({ course, criteria, onClose, onSuccess }: EvalModalProps) {
             campaign_id: course.campaign_id,
             course_id: course.course_id,
             responses: activeCriteria.map(c => ({
-                criteria: c.id,
+                criteria_id: c.id,
                 score: scores[c.id],
                 comment: comment || undefined,
             })),
@@ -258,8 +258,8 @@ export default function StudentCourses() {
                                 key={`${course.campaign_id}-${course.course_id}`}
                                 className="bg-white rounded-card border border-cream-2 p-5 flex items-center gap-4 opacity-70"
                             >
-                                <div className="w-11 h-11 bg-green-50 rounded-[10px] flex items-center justify-center text-xl flex-shrink-0">
-                                    ✅
+                                <div className="w-11 h-11 bg-green-50 rounded-[10px] flex items-center justify-center text-green-600 flex-shrink-0">
+                                  <Check size={20} strokeWidth={2.5} />
                                 </div>
                                 <div className="flex-1 min-w-0">
                                     <div className="font-semibold text-navy text-[14px] truncate">{course.course_name}</div>

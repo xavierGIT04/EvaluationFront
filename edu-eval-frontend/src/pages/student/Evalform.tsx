@@ -52,7 +52,7 @@ export default function EvalForm() {
             campaign_id: campaignId,
             course_id: courseId,
             responses: activeCriteria.map(c => ({
-                criteria: c.id,
+                criteria_id: c.id,
                 score: scores[c.id],
                 comment: comment || undefined,
             })),
