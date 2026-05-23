@@ -6,9 +6,10 @@ import AdminLayout from '@/components/layout/AdminLayout'
 import TeacherLayout from '@/components/layout/TeacherLayout'
 import StudentLayout from '@/components/layout/StudentLayout'
 import PageLoader from '@/components/ui/PageLoader'
-import DepartmentList from '@/pages/admin/DepartmentList.tsx'
-import SemesterList from "@/pages/admin/SemesterList.tsx";
-import EnrollmentList from "@/pages/admin/EnrollmentList.tsx";
+import DepartmentList from '@/pages/admin/DepartmentList'
+import SemesterList from "@/pages/admin/SemesterList";
+import EnrollmentList from "@/pages/admin/EnrollmentList";
+import DirectorLayout from '@/components/layout/DirectorLayout'
 
 // ── Pages lazy ───────────────────────────────────────────────────
 const LoginPage          = lazy(() => import('@/pages/auth/LoginPage'))
@@ -22,6 +23,9 @@ const CampaignList       = lazy(() => import('@/pages/admin/CampaignList'))
 const EvalCriteriaAdmin  = lazy(() => import('@/pages/admin/EvalCriteriaadmin'))
 const UserManagement     = lazy(() => import('@/pages/admin/Usermanagement'))
 const SyncLogsPage       = lazy(() => import('@/pages/admin/Synclogspage'))
+const Analytics       = lazy(() => import('@/pages/admin/Analytics'))
+const Cluster       = lazy(() => import('@/pages/admin/Clusters'))
+const Biases       = lazy(() => import('@/pages/admin/Biases'))
 
 // Teacher
 const TeacherProfile     = lazy(() => import('@/pages/teacher/TeacherProfile'))
@@ -70,6 +74,9 @@ export default function AppRouter() {
         <Route path="criteria"   element={<Lazy><EvalCriteriaAdmin /></Lazy>} />
         <Route path="users"      element={<Lazy><UserManagement /></Lazy>} />
         <Route path="sync-logs"  element={<Lazy><SyncLogsPage /></Lazy>} />
+        <Route path="analytics"  element={<Lazy><Analytics /></Lazy>} />
+        <Route path="cluster"  element={<Lazy><Cluster /></Lazy>} />
+        <Route path="Biases"  element={<Lazy><Biases /></Lazy>} />
       </Route>
 
       {/* ── TEACHER ────────────────────────────────────────────── */}
@@ -96,11 +103,15 @@ export default function AppRouter() {
       {/* ── DIRECTOR ───────────────────────────────────────────── */}
       <Route
         path="/director"
-        element={<RequireAuth roles={['DIRECTOR']}><AdminLayout /></RequireAuth>}
+        element={<RequireAuth roles={['DIRECTOR']}><DirectorLayout /></RequireAuth>}
       >
         <Route index element={<Navigate to="dashboard" replace />} />
         <Route path="dashboard" element={<Lazy><DirectorDashboard /></Lazy>} />
         <Route path="campaigns" element={<Lazy><CampaignList /></Lazy>} />
+        <Route path="analytics"  element={<Lazy><Analytics /></Lazy>} />
+        <Route path="cluster"  element={<Lazy><Cluster /></Lazy>} />
+        <Route path="Biases"  element={<Lazy><Biases /></Lazy>} />
+
       </Route>
 
       {/* ── Fallbacks ──────────────────────────────────────────── */}

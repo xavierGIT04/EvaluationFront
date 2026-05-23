@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
-import { getSemesters, getActiveSemester } from '@/services/syncService' // On importe les deux
+import { Search, CalendarDays } from 'lucide-react'
+import { getSemesters, getActiveSemester } from '@/services/syncService'
 import type { AcademicSemester } from '@/types'
 
 export default function SemesterList() {
@@ -12,7 +13,6 @@ export default function SemesterList() {
     queryFn: async () => {
       if (onlyActive) {
         const res = await getActiveSemester()
-        // Sinon on renvoie un tableau vide []
         return res ? [res] : []
       }
       return getSemesters()
@@ -30,76 +30,104 @@ export default function SemesterList() {
   }
 
   return (
-    <div className="animate-fade-in">
-      <div className="mb-6 flex items-center justify-between">
+    <div className="animate-fade-in space-y-6">
+
+      {/* ── Header & Commutateur de Filtre ────────────────────────────────── */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="font-display text-2xl font-bold text-navy">Semestres Académiques</h1>
           <p className="text-slate-custom text-[13px] mt-1">
-            {onlyActive ? 'Semestres actifs uniquement' : 'Tous les semestres'}
+            {onlyActive ? 'Périodes actives pour les campagnes en cours' : 'Historique et cycles configurés'}
           </p>
         </div>
 
-        {/* Toggle Switch */}
-        <div className="flex items-center gap-3">
-          <label className="relative inline-flex items-center cursor-pointer">
+        {/* Toggle Switch Modernisé */}
+        <div className="flex items-center flex-shrink-0">
+          <label className="relative inline-flex items-center cursor-pointer select-none">
             <input
               type="checkbox"
               className="sr-only peer"
               checked={onlyActive}
               onChange={() => setOnlyActive(!onlyActive)}
             />
-            <div className="w-11 h-6 bg-slate-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-600"></div>
-            <span className="ml-3 text-[12px] font-semibold text-navy">
-                            Actifs uniquement
-                        </span>
+            <div className="w-10 h-5 bg-slate-3/60 rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-slate-3 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-brand-primary"></div>
+            <span className="ms-2.5 text-[12.5px] font-semibold text-navy">
+              Actifs uniquement
+            </span>
           </label>
         </div>
       </div>
 
-      <div className="mb-4">
+      {/* ── Barre de recherche ─────────────────────────────────────────────── */}
+      <div className="relative max-w-sm">
+        <div className="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none text-slate-2">
+          <Search size={16} />
+        </div>
         <input
-          className="input-base max-w-sm"
-          placeholder="Rechercher..."
+          type="text"
+          className="w-full text-[13px] ps-9 pe-3 py-2 bg-white border border-slate-3/60 rounded-input focus:border-brand-primary outline-none transition-colors shadow-sm"
+          placeholder="Rechercher par libellé ou année..."
           value={search}
           onChange={e => setSearch(e.target.value)}
         />
       </div>
 
-      <div className="bg-white rounded-card border border-cream-2 shadow-sm overflow-hidden">
+      {/* ── Tableau des Semestres ─────────────────────────────────────────── */}
+      <div className="bg-white rounded-card border border-slate-3/60 shadow-sm overflow-hidden">
         {isLoading ? (
-          <div className="p-8 space-y-4">
-            <div className="h-8 bg-cream/40 animate-pulse rounded" />
-            <div className="h-8 bg-cream/40 animate-pulse rounded" />
+          <div className="p-5 space-y-3">
+            <div className="h-10 bg-slate-bg animate-pulse rounded-sm" />
+            <div className="h-10 bg-slate-bg animate-pulse rounded-sm" />
+          </div>
+        ) : filteredSemesters.length === 0 ? (
+          <div className="p-12 text-center max-w-md mx-auto flex flex-col items-center justify-center">
+            <div className="w-12 h-12 rounded-full bg-blue-50 text-brand-primary flex items-center justify-center mb-4">
+              <CalendarDays size={22} strokeWidth={1.5} />
+            </div>
+            <h2 className="font-display text-lg font-semibold text-navy mb-1">Aucun semestre trouvé</h2>
+            <p className="text-slate-custom text-[13.5px]">
+              Aucune période ne correspond à vos filtres de recherche ou à la sélection d'activité actuelle.
+            </p>
           </div>
         ) : (
-          <table className="w-full text-[13px]">
-            <thead>
-            <tr className="border-b border-cream-2 bg-cream/60">
-              <th className="text-left px-5 py-3 font-semibold text-slate-custom uppercase text-[11px]">Semestre</th>
-              <th className="text-left px-5 py-3 font-semibold text-slate-custom uppercase text-[11px]">Année</th>
-              <th className="text-left px-5 py-3 font-semibold text-slate-custom uppercase text-[11px]">Dates</th>
-              <th className="text-left px-5 py-3 font-semibold text-slate-custom uppercase text-[11px]">Statut</th>
-            </tr>
-            </thead>
-            <tbody>
-            {filteredSemesters.map((s: AcademicSemester) => (
-              <tr key={s.id} className="border-b border-cream-2 last:border-0 hover:bg-cream/40 transition-colors">
-                <td className="px-5 py-3 font-bold text-navy uppercase">{s.name}</td>
-                <td className="px-5 py-3 text-slate-custom">{s.academic_year}</td>
-                <td className="px-5 py-3 text-slate-custom">
-                  {formatDate(s.start_date)} — {formatDate(s.end_date)}
-                </td>
-                <td className="px-5 py-3">
-                  {s.is_active ? (
-                    <span className="badge-ok">Actif</span>
-                  ) : (
-                    <span className="text-slate-3 bg-slate-100 px-2 py-0.5 rounded">Archivé</span>
-                  )}
-                </td>
+          <div className="overflow-x-auto">
+            <table className="w-full text-[13px] text-left border-collapse">
+              <thead>
+              <tr className="border-b border-slate-3/60 bg-slate-bg/30 text-[11px] font-semibold text-slate-custom uppercase tracking-wider">
+                <th className="px-5 py-3.5">Semestre</th>
+                <th className="px-5 py-3.5">Année Académique</th>
+                <th className="px-5 py-3.5">Durée de la période</th>
+                <th className="px-5 py-3.5 text-right">Statut</th>
               </tr>
-            ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className="divide-y divide-slate-3/20 text-slate-custom">
+              {filteredSemesters.map((s: AcademicSemester) => (
+                <tr key={s.id} className="hover:bg-slate-bg/30 transition-colors">
+                  <td className="px-5 py-3.5 font-bold text-navy tracking-wide uppercase">
+                    {s.name}
+                  </td>
+                  <td className="px-5 py-3.5 text-slate-custom font-medium">
+                    {s.academic_year}
+                  </td>
+                  <td className="px-5 py-3.5 text-slate-2 font-medium">
+                    {formatDate(s.start_date)} — {formatDate(s.end_date)}
+                  </td>
+                  <td className="px-5 py-3.5 text-right">
+                    {s.is_active ? (
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11.5px] font-medium bg-emerald-50 text-success border border-emerald-100">
+                        Actif
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11.5px] font-medium bg-slate-bg text-slate-custom border border-slate-3/60">
+                        Archivé
+                      </span>
+                    )}
+                  </td>
+                </tr>
+              ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
     </div>

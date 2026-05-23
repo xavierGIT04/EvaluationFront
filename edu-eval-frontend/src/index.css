@@ -3,87 +3,86 @@
 @tailwind utilities;
 
 @layer base {
-  *, *::before, *::after {
-    @apply box-border;
-  }
+    *, *::before, *::after {
+        @apply box-border;
+    }
 
-  html {
-    @apply text-navy;
-    font-family: 'DM Sans', system-ui, sans-serif;
-  }
+    html {
+        @apply text-navy;
+        font-family: 'DM Sans', system-ui, sans-serif;
+    }
 
-  body {
-    @apply bg-cream min-h-screen antialiased;
-  }
+    body {
+        @apply bg-slate-bg text-slate-custom;
+    }
 
-  ::-webkit-scrollbar {
-    @apply w-1.5;
-  }
-  ::-webkit-scrollbar-track {
-    @apply bg-transparent;
-  }
-  ::-webkit-scrollbar-thumb {
-    @apply bg-slate-3 rounded-full;
-  }
+    ::-webkit-scrollbar {
+        @apply w-1.5;
+    }
+    ::-webkit-scrollbar-track {
+        @apply bg-transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+        @apply bg-slate-3 rounded-full;
+    }
 }
 
 @layer components {
-  /* Typographie display */
-  .font-display {
-    font-family: 'Playfair Display', Georgia, serif;
-  }
+    /* Typographie display */
+    .font-display {
+        font-family: 'Playfair Display', Georgia, serif;
+    }
 
-  /* Inputs */
-  .input-base {
-    @apply w-full px-3.5 py-2.5 rounded-input border border-cream-2 bg-cream
-           text-sm text-navy outline-none transition-all duration-150
-           focus:border-navy-3 focus:bg-white focus:ring-2 focus:ring-navy/10
-           placeholder:text-slate-3;
-  }
+    /* Inputs & Chiasmes de saisie */
+    .input-base {
+        @apply w-full px-3.5 py-2.5 rounded-input border border-slate-3/60 bg-white
+        text-sm text-navy outline-none transition-all duration-150
+        focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/10;
+    }
 
-  /* Boutons */
-  .btn-base {
-    @apply inline-flex items-center gap-1.5 px-4 py-2 rounded-input
-           text-sm font-medium font-sans cursor-pointer border-0
-           transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed;
-  }
-  .btn-primary-style {
-    @apply btn-base bg-navy text-white hover:bg-navy-3;
-  }
-  .btn-gold-style {
-    @apply btn-base bg-gold text-navy font-semibold hover:bg-gold-2;
-  }
-  .btn-outline-style {
-    @apply btn-base bg-transparent text-navy border border-cream-2 hover:bg-cream hover:border-slate-3;
-  }
-  .btn-danger-style {
-    @apply btn-base bg-red-600 text-white hover:bg-red-700;
-  }
+    /* Boutons structurels */
+    .btn-base {
+        @apply inline-flex items-center gap-1.5 px-4 py-2 rounded-input
+        text-sm font-medium font-sans cursor-pointer border-0
+        transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed;
+    }
+    .btn-primary-style {
+        @apply btn-base bg-navy text-white hover:bg-navy-3;
+    }
+    .btn-brand-style {
+        @apply btn-base bg-brand-primary text-white font-semibold hover:bg-blue-700;
+    }
+    .btn-outline-style {
+        @apply btn-base bg-transparent text-navy border border-slate-3/60
+        hover:bg-slate-bg hover:border-slate-300;
+    }
+    .btn-danger-style {
+        @apply btn-base bg-red-600 text-white hover:bg-red-700;
+    }
 
-  /* Cards */
-  .card-base {
-    @apply bg-white rounded-card border border-cream-2 shadow-sm;
-  }
+    /* Cards structurelles unifiées */
+    .card-base {
+        @apply bg-white rounded-card border border-slate-3/60 shadow-sm;
+    }
 
-  /* Badges */
-  .badge-base {
-    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full
-           text-xs font-semibold whitespace-nowrap;
-  }
-  .badge-ok    { @apply badge-base bg-green-50 text-green-700; }
-  .badge-warn  { @apply badge-base bg-yellow-50 text-yellow-700; }
-  .badge-danger { @apply badge-base bg-red-50 text-red-700; }
-  .badge-info  { @apply badge-base bg-blue-50 text-blue-700; }
-  .badge-navy  { @apply badge-base bg-navy/8 text-navy; }
-  .badge-gold  { @apply badge-base bg-gold-pale text-yellow-800; }
+    /* Badges sémantiques épurés */
+    .badge-base {
+        @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full
+        text-xs font-semibold whitespace-nowrap border;
+    }
+    .badge-ok     { @apply badge-base bg-emerald-50 text-success border-emerald-200; }
+    .badge-warn   { @apply badge-base bg-amber-50 text-warning border-amber-200; }
+    .badge-danger { @apply badge-base bg-red-50 text-danger border-red-200; }
+    .badge-info   { @apply badge-base bg-blue-50 text-brand-primary border-blue-200; }
+    .badge-navy   { @apply badge-base bg-navy/8 text-navy border-slate-3/30; }
 }
 
 @layer utilities {
-  .bg-navy\/8 { background-color: rgba(15, 27, 53, 0.08); }
-  .animate-fade-in { animation: fadeIn 0.2s ease; }
+    .bg-navy\/8 { background-color: rgba(15, 27, 53, 0.08); }
+    .animate-fade-in { animation: fadeIn 0.2s ease; }
 
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(6px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(6px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
 }

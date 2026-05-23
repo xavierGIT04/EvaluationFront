@@ -18,7 +18,6 @@ import {
   BarChart3,
   BrainCircuit,
   Fingerprint,
-  ShieldCheck,
   LogOut,
 } from 'lucide-react'
 
@@ -33,10 +32,9 @@ export const NAV_ITEMS = [
     { label: 'Campagnes',     icon: Megaphone,       path: '/admin/campaigns',      roles: ['ADMIN'] },
     { label: 'Critères',      icon: ListChecks,      path: '/admin/criteria',       roles: ['ADMIN'] },
     { label: 'Utilisateurs',  icon: UserCog,         path: '/admin/users',          roles: ['ADMIN'] },
-    { label: 'Analytics',     icon: BarChart3,       path: '/admin/analytics',      roles: ['ADMIN', 'DIRECTOR'] },
-    { label: 'IA & Clusters', icon: BrainCircuit,    path: '/admin/clusters',       roles: ['ADMIN', 'DIRECTOR'] },
+    { label: 'Analytics',     icon: BarChart3,       path: '/admin/analytics',      roles: ['ADMIN'] },
+    { label: 'IA & Clusters', icon: BrainCircuit,    path: '/admin/cluster',       roles: ['ADMIN'] },
     { label: 'Biais détectés',icon: Fingerprint,     path: '/admin/biases',         roles: ['ADMIN'] },
-    { label: 'Vue Directeur', icon: ShieldCheck,     path: '/director/dashboard',   roles: ['DIRECTOR'] },
 ] as const
 
 
@@ -52,18 +50,21 @@ export default function AdminLayout() {
   )
 
   return (
-    <div className="flex min-h-screen">
+    <div className="flex min-h-screen bg-slate-bg">
       {/* Sidebar */}
-      <aside className="w-[220px] min-w-[220px] bg-navy flex flex-col fixed top-0 left-0 bottom-0 z-50">
+      <aside className="w-[220px] min-w-[220px] bg-navy flex flex-col fixed top-0 left-0 bottom-0 z-50 shadow-md">
         {/* Logo */}
-        <div className="px-6 py-7 border-b border-white/8">
-          <div className="font-display text-[22px] font-bold text-gold-2 tracking-tight">EvalPro</div>
+        <div className="px-6 py-7 border-b border-slate-3/10">
+          <div className="font-display text-[22px] font-bold text-white tracking-tight flex items-center gap-2">
+            <span className="w-2 h-5 bg-brand-primary rounded-full inline-block"></span>
+            EduEval
+          </div>
           <div className="text-[11px] text-slate-2 mt-0.5 font-light">Plateforme d'évaluation</div>
         </div>
 
         {/* Nav */}
         <nav className="flex-1 py-4 overflow-y-auto">
-          <div className="text-[10px] font-semibold text-slate-custom tracking-widest uppercase px-6 py-3">
+          <div className="text-[10px] font-semibold text-slate-2/50 tracking-widest uppercase px-6 py-3">
             Navigation
           </div>
           {visibleItems.map(item => {
@@ -73,15 +74,19 @@ export default function AdminLayout() {
                 key={item.path}
                 onClick={() => navigate(item.path)}
                 className={[
-                  'w-full flex items-center gap-2.5 px-6 py-2.5 text-[13.5px] transition-all duration-150 border-l-[3px] text-left',
+                  'w-full flex items-center gap-2.5 px-6 py-2.5 text-[13.5px] transition-all duration-150 border-l-[3px] text-left group',
                   active
-                    ? 'text-gold-2 bg-gold/10 border-l-gold font-medium'
+                    ? 'text-white bg-brand-primary/10 border-l-brand-primary font-medium'
                     : 'text-slate-2 border-l-transparent hover:text-white hover:bg-white/5',
                 ].join(' ')}
               >
-                <span className="w-5 flex justify-center">
-                    <item.icon size={18} strokeWidth={1.5} className="transition-transform duration-300 group-hover:rotate-3" />
-                </span>
+              <span className="w-5 flex justify-center">
+                <item.icon
+                  size={18}
+                  strokeWidth={1.5}
+                  className={`transition-transform duration-300 group-hover:rotate-3 ${active ? 'text-brand-primary' : ''}`}
+                />
+              </span>
                 <span>{item.label}</span>
               </button>
             )
@@ -89,10 +94,11 @@ export default function AdminLayout() {
         </nav>
 
         {/* User footer */}
-        <div className="px-6 py-4 border-t border-white/8">
+        <div className="px-6 py-4 border-t border-slate-3/10">
           {user && (
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-gold to-gold-2 flex items-center justify-center text-[11px] font-bold text-navy flex-shrink-0">
+              {/* Avatar avec dégradé de bleus technologiques */}
+              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-brand-primary to-blue-400 flex items-center justify-center text-[11px] font-bold text-white flex-shrink-0 shadow-sm">
                 {userInitials(user)}
               </div>
               <div className="flex-1 overflow-hidden">
@@ -104,7 +110,7 @@ export default function AdminLayout() {
               <button
                 onClick={handleLogout}
                 title="Déconnexion"
-                className="p-2 text-zinc-400 hover:text-white rounded-lg hover:bg-white/5 transition-all duration-200 group"
+                className="p-2 text-slate-2 hover:text-red-400 rounded-lg hover:bg-white/5 transition-all duration-200 group"
               >
                 <LogOut size={18} strokeWidth={1.75} className="transition-transform group-hover:translate-x-0.5" />
               </button>
@@ -115,7 +121,8 @@ export default function AdminLayout() {
 
       {/* Main content */}
       <main className="ml-[220px] flex-1 flex flex-col min-h-screen">
-        <div className="flex-1 p-8 animate-fade-in">
+        {/* On applique le fond ultra-propre gris/bleu froid pour faire ressortir les cartes blanches */}
+        <div className="flex-1 p-8 bg-slate-bg animate-fade-in">
           <Outlet />
         </div>
       </main>

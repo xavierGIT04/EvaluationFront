@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { toast } from 'sonner'
 import { useLogin } from '@/hooks/useAuth'
-import { LayoutDashboard, UserCheck } from 'lucide-react'
+import { LayoutDashboard, UserCheck, KeyRound, Sparkles } from 'lucide-react'
 
 export default function LoginPage() {
   const [email, setEmail] = useState('')
@@ -11,63 +11,79 @@ export default function LoginPage() {
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     if (!email.trim() || !password.trim()) {
-      toast.error('Remplissez tous les champs')
+      toast.error('Veuillez remplir tous les champs obligatoires')
       return
     }
-    // useLogin gère la navigation vers la bonne route selon le rôle
     doLogin({ email: email.trim(), password })
   }
 
   return (
-    <div className="min-h-screen bg-navy flex">
-      {/* Left — branding */}
-      <div className="w-[44%] bg-navy-2 px-14 py-16 flex flex-col justify-center relative overflow-hidden">
-        <div className="absolute -top-20 -right-20 w-72 h-72 rounded-full border border-gold/15 pointer-events-none" />
-        <div className="absolute -bottom-24 -left-16 w-56 h-56 rounded-full border border-gold/10 pointer-events-none" />
-        <div className="font-display text-[40px] font-bold text-gold-2 mb-2">EvalPro</div>
-        <p className="text-[15px] text-slate-2 leading-relaxed max-w-xs mb-10">
-          Plateforme intelligente d'évaluation et d'analyse multicritère des enseignants.
+    <div className="min-h-screen bg-white flex flex-col md:flex-row animate-fade-in">
+
+      {/* ── Section Gauche : Branding & Identité Visuelle ────────────────── */}
+      <div className="md:w-[42%] bg-navy px-10 py-14 md:px-14 flex flex-col justify-center relative overflow-hidden flex-shrink-0">
+        {/* Glows d'ambiance circulaires modernes "Tech Blue" */}
+        <div className="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-brand-primary/10 blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-24 -left-20 w-64 h-64 rounded-full bg-blue-400/5 blur-2xl pointer-events-none" />
+
+        {/* Logo & Slogan */}
+        <div className="flex items-center gap-2 mb-3">
+          <div className="w-7 h-7 rounded-lg bg-brand-primary flex items-center justify-center text-white shadow-lg shadow-brand-primary/20">
+            <Sparkles size={15} />
+          </div>
+          <div className="font-display text-[26px] font-bold tracking-tight text-white">EduEval</div>
+        </div>
+
+        <p className="text-[14px] text-slate-2/90 leading-relaxed max-w-sm mb-12 font-medium">
+          Plateforme centralisée d'évaluation académique, d'audit des enseignements et d'analyse de performance multicritère.
         </p>
-        {[
-          { icon: UserCheck, title: 'Évaluations anonymes' },
-          { icon: LayoutDashboard, title: 'Dashboards interactifs'},
-        ].map(f => (
-          <div key={f.title} className="flex items-start gap-4 mb-6 group cursor-pointer">
-            <div className="w-10 h-10 rounded-xl bg-gold/10 text-gold flex items-center justify-center flex-shrink-0 border border-gold/20 shadow-[0_0_15px_rgba(218,165,32,0.05)] transition-all duration-300 group-hover:bg-gold/20 group-hover:scale-105">
-              <f.icon size={19} strokeWidth={1.75} className="transition-transform duration-300 group-hover:rotate-3" />
-            </div>
-            <div className="space-y-0.5 pt-0.5">
-              <div className="text-[14px] font-medium tracking-wide text-zinc-100 transition-colors group-hover:text-white">
-                {f.title}
+
+        {/* Liste des features */}
+        <div className="space-y-6">
+          {[
+            {
+              icon: UserCheck,
+              title: 'Évaluations anonymes',
+              desc: 'Garantie de confidentialité complète pour les retours étudiants.'
+            },
+            {
+              icon: LayoutDashboard,
+              title: 'Analyses décisionnelles',
+              desc: 'Visualisation des indicateurs clés et diagnostics assistés par IA.'
+            },
+          ].map(f => (
+            <div key={f.title} className="flex items-start gap-4 group">
+              <div className="w-9 h-9 rounded-input bg-white/5 text-brand-primary border border-white/10 flex items-center justify-center flex-shrink-0 shadow-sm transition-all duration-300 group-hover:bg-brand-primary/10 group-hover:border-brand-primary/30">
+                <f.icon size={16} strokeWidth={2} />
+              </div>
+              <div className="space-y-0.5 pt-0.5">
+                <div className="text-[13.5px] font-semibold text-white tracking-wide">
+                  {f.title}
+                </div>
+                <div className="text-[12px] text-slate-2/70 font-medium max-w-[260px]">
+                  {f.desc}
+                </div>
               </div>
             </div>
-          </div>
-
-        ))}
+          ))}
+        </div>
       </div>
 
-      {/* Right — form */}
-      <div className="flex-1 bg-cream flex items-center justify-center p-10">
-        <div className="bg-white rounded-[20px] p-11 w-full max-w-[420px] shadow-card">
-          <h1 className="font-display text-2xl font-bold text-navy mb-1.5">Connexion</h1>
-          <p className="text-[13px] text-slate-custom mb-7">Accédez à votre espace sécurisé</p>
-
-          {/* Step indicator */}
-          <div className="flex gap-2 mb-7">
-            <div className="h-[3px] flex-1 rounded-full bg-gold" />
-            <div className="h-[3px] flex-1 rounded-full bg-cream-2" />
-            <div className="h-[3px] flex-1 rounded-full bg-cream-2" />
-          </div>
+      {/* ── Section Droite : Formulaire d'authentification sécurisé ───────── */}
+      <div className="flex-1 bg-slate-bg/30 flex items-center justify-center p-6 sm:p-10">
+        <div className="bg-white rounded-card border border-slate-3/50 p-8 sm:p-10 w-full max-w-[420px] shadow-sm">
+          <h1 className="font-display text-2xl font-bold text-navy mb-1">Connexion</h1>
+          <p className="text-[13px] font-medium text-slate-custom mb-6">Accédez à votre espace d'administration</p>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-[11px] font-semibold text-slate-custom tracking-wider uppercase mb-1.5">
-                Adresse universitaire
+              <label className="block text-[11px] font-bold text-slate-custom tracking-wider uppercase mb-1.5">
+                Adresse email universitaire
               </label>
               <input
-                className="input-base"
+                className="w-full text-[13px] px-3 py-2 bg-white border border-slate-3/60 rounded-input focus:border-brand-primary outline-none transition-colors"
                 type="email"
-                placeholder="prenom.nom@universite.edu"
+                placeholder="prenom.nom@institution.edu"
                 value={email}
                 onChange={e => setEmail(e.target.value)}
                 autoComplete="email"
@@ -76,40 +92,40 @@ export default function LoginPage() {
             </div>
 
             <div>
-              <label className="block text-[11px] font-semibold text-slate-custom tracking-wider uppercase mb-1.5">
+              <label className="block text-[11px] font-bold text-slate-custom tracking-wider uppercase mb-1.5">
                 Mot de passe
               </label>
               <input
-                className="input-base"
+                className="w-full text-[13px] px-3 py-2 bg-white border border-slate-3/60 rounded-input focus:border-brand-primary outline-none transition-colors font-mono"
                 type="password"
-                placeholder="••••••••••"
+                placeholder="••••••••••••"
                 value={password}
                 onChange={e => setPassword(e.target.value)}
                 autoComplete="current-password"
                 disabled={isPending}
               />
-              <div className="text-right mt-1.5">
-                <span className="text-[12px] text-gold font-medium cursor-pointer hover:text-gold-2">
-                  Mot de passe oublié ?
-                </span>
-              </div>
             </div>
 
             <button
               type="submit"
               disabled={isPending}
-              className="w-full btn-primary-style justify-center py-3 text-[14px]"
+              className="w-full mt-2 py-2.5 px-4 text-[13px] font-semibold bg-brand-primary hover:bg-brand-hover text-white rounded-input flex items-center justify-center gap-2 shadow-sm transition-colors disabled:opacity-50"
             >
-              {isPending ? 'Connexion…' : 'Se connecter →'}
+              <KeyRound size={14} />
+              <span>{isPending ? 'Authentification…' : 'Se connecter au tableau de bord'}</span>
             </button>
           </form>
 
-          <div className="flex items-center gap-2.5 my-5">
-            <div className="flex-1 h-px bg-cream-2" />
-            <span className="text-[12px] text-slate-3">ou</span>
-            <div className="flex-1 h-px bg-cream-2" />
+          {/* Séparateur minimaliste */}
+          <div className="flex items-center gap-3 my-6">
+            <div className="flex-1 h-px bg-slate-3/40" />
+            <span className="text-[11px] font-semibold text-slate-2 uppercase tracking-wider">Sécurité</span>
+            <div className="flex-1 h-px bg-slate-3/40" />
           </div>
 
+          <p className="text-[11.5px] text-center text-slate-2 font-medium leading-relaxed">
+            Connexion protégée par jeton d'accès asymétrique. En cas de perte de vos accès, veuillez contacter la Direction du Numérique.
+          </p>
         </div>
       </div>
     </div>
