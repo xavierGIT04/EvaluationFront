@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import  { useState } from 'react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 import { Play, Square, X, Calendar, Megaphone } from 'lucide-react'
@@ -13,7 +13,6 @@ import { getSemesters } from '@/services/syncService'
 import { fmtDateTime } from '@/lib/utils'
 import { Campaign, CampaignStatus, CampaignCreatePayload, AcademicSemester } from '@/types'
 
-// ── Badge de statut épuré ─────────────────────────────────────
 function StatusBadge({ status }: { status: CampaignStatus }) {
   const map: Record<CampaignStatus, string> = {
     DRAFT:     'bg-slate-bg text-slate-custom border border-slate-3/60',
@@ -31,7 +30,6 @@ function StatusBadge({ status }: { status: CampaignStatus }) {
   )
 }
 
-// ── Modal de création ─────────────────────────────────────────
 interface CreateModalProps { onClose: () => void }
 
 function CreateModal({ onClose }: CreateModalProps) {
@@ -58,8 +56,8 @@ function CreateModal({ onClose }: CreateModalProps) {
     },
   })
 
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault()
+  // FIX: pas de <form> natif — handleSubmit est appelé via onClick
+  function handleSubmit() {
     if (!form.title || !form.semester || !form.start_date || !form.end_date) {
       toast.error('Remplissez tous les champs obligatoires')
       return
@@ -76,7 +74,9 @@ function CreateModal({ onClose }: CreateModalProps) {
             <X size={16} />
           </button>
         </div>
-        <form onSubmit={handleSubmit} className="p-6 space-y-4">
+
+        {/* FIX: <div> à la place de <form> — pas de soumission native HTML */}
+        <div className="p-6 space-y-4">
           <div>
             <label className="block text-[11px] font-bold text-slate-custom uppercase tracking-wider mb-1.5">
               Titre *
@@ -152,21 +152,22 @@ function CreateModal({ onClose }: CreateModalProps) {
             >
               Annuler
             </button>
+            {/* FIX: type="button" + onClick à la place de type="submit" */}
             <button
-              type="submit"
+              type="button"
+              onClick={handleSubmit}
               disabled={isPending}
               className="flex-1 py-2 text-[13px] font-medium bg-brand-primary hover:bg-brand-hover text-white rounded-input transition-colors disabled:opacity-50"
             >
               {isPending ? 'Création…' : 'Créer la campagne'}
             </button>
           </div>
-        </form>
+        </div>
       </div>
     </div>
   )
 }
 
-// ── Page principale ───────────────────────────────────────────
 export default function CampaignList() {
   const qc = useQueryClient()
   const [showCreate, setShowCreate] = useState(false)
@@ -206,8 +207,6 @@ export default function CampaignList() {
 
   return (
     <div className="animate-fade-in space-y-6">
-
-      {/* Header section */}
       <div className="flex items-center justify-between">
         <div>
           <h1 className="font-display text-2xl font-bold text-navy">Campagnes d'évaluation</h1>
@@ -216,6 +215,7 @@ export default function CampaignList() {
           </p>
         </div>
         <button
+          type="button"
           onClick={() => setShowCreate(true)}
           className="py-1.5 px-4 text-[13px] font-medium bg-brand-primary hover:bg-brand-hover text-white rounded-input transition-colors shadow-sm"
         >
@@ -223,7 +223,6 @@ export default function CampaignList() {
         </button>
       </div>
 
-      {/* Loading Skeleton */}
       {isLoading && (
         <div className="space-y-3">
           {[1, 2, 3].map(i => (
@@ -232,7 +231,6 @@ export default function CampaignList() {
         </div>
       )}
 
-      {/* Empty State */}
       {!isLoading && campaigns.length === 0 && (
         <div className="bg-white rounded-card border border-slate-3/60 p-12 text-center max-w-xl mx-auto shadow-sm flex flex-col items-center justify-center">
           <div className="w-12 h-12 rounded-full bg-blue-50 text-brand-primary flex items-center justify-center mb-4">
@@ -243,6 +241,7 @@ export default function CampaignList() {
             Planifiez et déployez votre première campagne d'évaluation pour collecter les retours des étudiants.
           </p>
           <button
+            type="button"
             onClick={() => setShowCreate(true)}
             className="py-2 px-4 text-[13px] font-medium bg-brand-primary hover:bg-brand-hover text-white rounded-input transition-colors shadow-sm"
           >
@@ -251,7 +250,6 @@ export default function CampaignList() {
         </div>
       )}
 
-      {/* Liste des campagnes */}
       <div className="space-y-3">
         {campaigns.map((c: Campaign) => (
           <div
@@ -281,10 +279,10 @@ export default function CampaignList() {
               )}
             </div>
 
-            {/* Actions du cycle de vie des campagnes */}
             <div className="flex items-center gap-2 flex-shrink-0 flex-wrap">
               {c.status === 'DRAFT' && (
                 <button
+                  type="button"
                   className="inline-flex items-center gap-1 py-1.5 px-3 text-[12px] font-semibold bg-blue-50 text-brand-primary border border-brand-primary/20 hover:bg-brand-primary/10 rounded-input transition-colors"
                   onClick={() => activateMutation.mutate(c.id)}
                   disabled={activateMutation.isPending}
@@ -294,6 +292,7 @@ export default function CampaignList() {
               )}
               {(c.status === 'DRAFT' || c.status === 'ACTIVE') && (
                 <button
+                  type="button"
                   className="inline-flex items-center gap-1 py-1.5 px-3 text-[12px] font-semibold border border-slate-3/60 text-slate-custom hover:bg-slate-3/10 rounded-input transition-colors"
                   onClick={() => closeMutation.mutate(c.id)}
                   disabled={closeMutation.isPending}
@@ -303,6 +302,7 @@ export default function CampaignList() {
               )}
               {c.status !== 'CLOSED' && c.status !== 'CANCELLED' && (
                 <button
+                  type="button"
                   className="inline-flex items-center gap-1 py-1.5 px-3 text-[12px] font-semibold bg-red-50 text-danger border border-danger/20 hover:bg-danger-light rounded-input transition-colors"
                   onClick={() => {
                     if (confirm('Êtes-vous sûr de vouloir annuler cette campagne ?')) cancelMutation.mutate(c.id)
@@ -316,6 +316,10 @@ export default function CampaignList() {
           </div>
         ))}
       </div>
+
+      {showCreate && (
+        <CreateModal onClose={() => setShowCreate(false)} />
+      )}
     </div>
   )
 }
